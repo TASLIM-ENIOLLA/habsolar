@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services – HABS SOLAR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">HABS<span>SOLAR</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>What We Offer</h1>
+      <p>End-to-end industrial solar streetlight services</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid">
+        <div class="card">
+          <img
+            src="./images/solar-light-01.jpeg"
+            alt="Sales">
+          <div class="card-body">
+            <h3>Industrial Solar Light Sales</h3>
+            <p>High-intensity, weatherproof solar streetlights designed for heavy-duty use. We stock a wide range of
+              wattages and pole designs to match your site requirements.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="./images/solar-light-15.jpeg"
+            alt="Distribution">
+          <div class="card-body">
+            <h3>Bulk Distribution & Logistics</h3>
+            <p>Fast, safe delivery to any location in Nigeria. Our logistics network ensures your order arrives intact
+              and ready for installation, whether it's 10 units or 1000.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.pexels.com/photos/356036/pexels-photo-356036.jpeg?auto=compress&cs=tinysrgb&w=800"
+            alt="Consultation">
+          <div class="card-body">
+            <h3>Project Consultation</h3>
+            <p>We analyze your site, energy needs, and budget to propose the most efficient solar lighting layout. Free
+              initial consultation for large-scale projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#FFB703; color:#023047; text-align:center; padding:40px;">
+    <div class="container">
+      <h2>Need a Custom Solar Lighting Plan?</h2>
+      <p style="margin:15px 0;">Let’s discuss your project today.</p>
+      <a href="contact.html" class="btn" style="background:#023047; color:#fff;">Get in Touch</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 HABS SOLAR. All rights reserved. | <a href="contact.html">Contact Us</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('hamburger').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+  </script>
+</body>
+
+</html>

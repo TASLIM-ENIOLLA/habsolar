@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products & Installations – HABS SOLAR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">HABS<span>SOLAR</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Our Products & Installations</h1>
+      <p>Explore our wide range of industrial solar streetlights, components, and field installations</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Product Gallery</h2>
+      <div class="gallery-grid" id="galleryContainer">
+        <!-- Gallery items will be populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img class="lightbox-content" id="lightboxImg" alt="Lightbox Image">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 HABS SOLAR. All rights reserved. | <a href="contact.html">Contact Us</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger navigation toggle
+    document.getElementById('hamburger').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+    // Gallery data
+    const products = [
+      { src: 'images/solar-light-01.jpeg', title: 'Integrated Solar Streetlight', desc: 'Model A - High Efficiency' },
+      { src: 'images/solar-light-02.jpeg', title: 'Industrial Perimeter Lighting', desc: 'Site Installation' },
+      { src: 'images/solar-light-03.jpeg', title: 'All-in-One LED Solar Light', desc: 'Weatherproof Fixture' },
+      { src: 'images/solar-light-04.jpeg', title: 'Solar Streetlight Installation', desc: 'Logistics Hub Site' },
+      { src: 'images/solar-light-05.jpeg', title: 'Warehouse Yard Illumination', desc: 'Security Lighting' },
+      { src: 'images/solar-light-06.jpeg', title: 'Split-Type Solar Streetlight', desc: 'Adjustable Solar Mount' },
+      { src: 'images/solar-light-07.jpeg', title: 'Monocrystalline Solar Panel', desc: 'High Conversion Cell' },
+      { src: 'images/solar-light-08.jpeg', title: 'Factory Yard Installation', desc: 'Perimeter Security' },
+      { src: 'images/solar-light-09.jpeg', title: 'High-Lumen Solar LED Head', desc: 'Multi-LED Array' },
+      { src: 'images/solar-light-10.jpeg', title: 'Parking Lot Solar Streetlight', desc: 'Commercial Grade' },
+      { src: 'images/solar-light-11.jpeg', title: 'Outdoor Solar Security Light', desc: 'IP65 Rated' },
+      { src: 'images/solar-light-12.jpeg', title: 'Renewable Highway Lighting', desc: 'High Mast Pole' },
+      { src: 'images/solar-light-13.jpeg', title: 'Smart Solar LED Streetlight', desc: 'Motion Sensor Enabled' },
+      { src: 'images/solar-light-14.jpeg', title: 'Solar Streetlight Pole & Bracket', desc: 'Galvanized Steel' },
+      { src: 'images/solar-light-15.jpeg', title: 'Industrial Solar Lighting Array', desc: 'Bulk Installation' },
+      { src: 'images/solar-light-16.jpeg', title: 'Community Solar Streetlight', desc: 'Residential Roadway' },
+      { src: 'images/solar-light-17.jpeg', title: 'Solar Battery & Controller Unit', desc: 'LiFePO4 Storage' },
+      { src: 'images/solar-light-18.jpeg', title: 'Streetlight Foundation Installation', desc: 'Concrete Base' },
+      { src: 'images/solar-light-19.jpeg', title: 'Heavy-Duty Solar Light Bracket', desc: 'Double Arm Mount' },
+      { src: 'images/solar-light-20.jpeg', title: 'Rural Electrification Solar Pole', desc: 'Off-Grid Solution' },
+      { src: 'images/solar-light-21.jpeg', title: 'Commercial Parking Lot System', desc: 'High Intensity' },
+      { src: 'images/solar-light-22.jpeg', title: 'Solar Light Post & Fixture', desc: 'Aesthetic Yard Design' },
+      { src: 'images/solar-light-23.jpeg', title: 'Dual-LED Solar Streetlight', desc: 'Double Arm Bracket' },
+      { src: 'images/solar-light-24.jpeg', title: 'All-Weather Solar Streetlight', desc: 'Heavy Rain Resistant' },
+      { src: 'images/solar-light-25.jpeg', title: 'Solar Energy Storage Box', desc: 'Weatherproof Controller' },
+      { src: 'images/solar-light-26.jpeg', title: 'Solar Streetlight Site Deployment', desc: 'Field Installation' },
+      { src: 'images/solar-light-27.jpeg', title: 'Aesthetic Solar Post Top Light', desc: 'Garden & Path Design' },
+      { src: 'images/solar-light-28.jpeg', title: 'Multi-Angle Solar Panel Mount', desc: 'Optimal Orientation' },
+      { src: 'images/solar-light-29.jpeg', title: 'High-Efficiency Solar Collector', desc: 'PV Module' },
+      { src: 'images/solar-light-30.jpeg', title: 'Super Bright Solar LED Head', desc: 'Cobra Head Design' },
+      { src: 'images/solar-light-31.jpeg', title: 'Urban Street Solar Lighting', desc: 'Municipal Standard' },
+      { src: 'images/solar-light-32.jpeg', title: 'Solar Streetlight Quality Testing', desc: 'Factory Inspection' },
+      { src: 'images/solar-light-33.jpeg', title: 'IP65 Weatherproof Solar Fixture', desc: 'Dust & Water Proof' },
+      { src: 'images/solar-light-34.jpeg', title: 'Off-Grid Solar Light Pole', desc: 'Autonomous System' },
+      { src: 'images/solar-light-35.jpeg', title: 'Warehouse Loading Dock Light', desc: 'Wall Mounted Solar' },
+      { src: 'images/solar-light-36.jpeg', title: 'Public Park Solar Lighting', desc: 'Eco-Friendly' },
+      { src: 'images/solar-light-37.jpeg', title: 'Industrial Solar Pole Assembly', desc: 'Structural Support' },
+      { src: 'images/solar-light-38.jpeg', title: 'High-Capacity Battery System', desc: 'Lithium Iron Phosphate' },
+      { src: 'images/solar-light-39.jpeg', title: 'Solar Streetlight Maintenance', desc: 'Routine Checkup' },
+      { src: 'images/solar-light-40.jpeg', title: 'Streetlight Commissioning', desc: 'Final Handover' }
+    ];
+
+    // Populate gallery
+    const galleryContainer = document.getElementById('galleryContainer');
+    
+    products.forEach(p => {
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.innerHTML = `
+        <div class="img-container">
+          <img src="${p.src}" alt="${p.title}" loading="lazy">
+          <div class="overlay-zoom">
+            <span>View Image</span>
+          </div>
+        </div>
+        <div class="gallery-item-body">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+        </div>
+      `;
+      item.addEventListener('click', () => openLightbox(p.src, p.title + ' - ' + p.desc));
+      galleryContainer.appendChild(item);
+    });
+
+    // Lightbox modal logic
+    const lightbox = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('show');
+      document.body.style.overflow = 'hidden'; // Disable page scrolling
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('show');
+      document.body.style.overflow = 'auto'; // Enable page scrolling
+    }
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+
+    // Close lightbox on click outside the image
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('lightbox-content')) {
+        if (e.target !== lightboxImg) {
+          closeLightbox();
+        }
+      }
+    });
+
+    // Close lightbox on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+
+</html>
